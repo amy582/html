@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>發表租屋經驗 - 租屋知識資料庫</title>
+
+    <style>
+        /* 全域樣式：延續首頁的米白色調 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            background-color: #fcfaf2; 
+            color: #4a4a4a; 
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+        }
+
+        /* 卡片風格表單 */
+        .card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e8e2d5;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #5c5240;
+            font-size: 1.6rem;
+            border-bottom: 2px solid #e6ddc5; 
+            padding-bottom: 10px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #5c5240;
+            font-size: 1rem;
+        }
+
+        /* 下拉選單與輸入框的精緻樣式 */
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dcd6cd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            background-color: #fdfcf7;
+            color: #4a4a4a;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #8c7b60;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+        }
+
+        /* 按鈕區塊 */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .submit-btn {
+            flex: 2;
+            padding: 14px;
+            background-color: #5c5240; 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #4a4133;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            padding: 14px;
+            background-color: #ffffff;
+            color: #7a7060;
+            border: 1px solid #dcd6cd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cancel-btn:hover {
+            background-color: #f5f3ed;
+            color: #5c5240;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h2>✍️ 分享您的租屋經驗</h2>
+            
+            <form action="w2.html" method="GET" onsubmit="alert('發布成功！（此為前端模擬，下一步可串接資料庫）')">
+                
+                <div class="form-group">
+                    <label for="region">1. 租屋地區（必選）</label>
+                    <select id="region" name="region" class="form-control" required>
+                        <option value="" disabled selected>-- 請選擇縣市 --</option>
+                        <option value="台北市">台北市</option>
+                        <option value="新北市">新北市</option>
+                        <option value="基隆市">基隆市</option>
+                        <option value="桃園市">桃園市</option>
+                        <option value="新竹市">新竹市</option>
+                        <option value="台中市">台中市</option>
+                        <option value="台南市">台南市</option>
+                        <option value="高雄市">高雄市</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">2. 經驗分類（必選）</label>
+                    <select id="category" name="category" class="form-control" required>
+                        <option value="" disabled selected>-- 請選擇主體 --</option>
+                        <option value="看房注意">看房注意（周邊環境、採光水壓等）</option>
+                        <option value="押金糾紛">押金糾紛（房東惡意扣款、不退押金）</option>
+                        <option value="合約條款">合約條款（不合理二房東、特別限制）</option>
+                        <option value="設備修繕">設備修繕（家電壞了房東不修）</option>
+                        <option value="鄰居室友">鄰居室友（隔音不好、遇到惡鄰居）</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">3. 詳細經驗內容</label>
+                    <textarea id="content" name="content" class="form-control" rows="8" placeholder="請詳細分享您的租屋故事，幫助後面的學弟妹避雷..." required></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <a href="w2.html" class="cancel-btn">取消返回</a>
+                    <button type="submit" class="submit-btn">發布經驗分享</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
