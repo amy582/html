@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>租屋知識資料庫</title>
+    <style>
+        :root {
+            --bg-color: #F7F6F2;        /* 暖米白主背景 */
+            --card-bg: #FFFFFF;         /* 純白卡片與搜尋框 */
+            --primary-color: #4A5D4E;   /* 莫蘭迪鼠尾草深綠 */
+            --primary-hover: #3A4A3E;   /* 滑鼠移過深綠 */
+            --text-main: #2C302E;       /* 深炭灰主文字 */
+            --text-sub: #6E7370;        /* 輔助說明灰字 */
+            --tag-bg: #EAE7DF;          /* 索引與公告標籤暖燕麥底色 */
+            --border-light: rgba(44, 48, 46, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 1. 頂部極簡導覽列 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: transparent;
+        }
+
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding-bottom: 6px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-color);
+            font-weight: 700;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* 2. 第一屏：資料庫搜尋主視覺 */
+        .hero-section {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-en-sub {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: var(--text-sub);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-sub);
+            margin-bottom: 32px;
+        }
+
+        /* 搜尋輸入框 */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 620px;
+            padding: 8px 8px 8px 22px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(44, 48, 46, 0.06);
+            border: 1px solid var(--border-light);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: transparent;
+        }
+
+        .search-box input::placeholder {
+            color: #A0A5A2;
+        }
+
+        .search-btn {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* 3. 搜尋框下方索引標籤 */
+        .index-tags {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+
+        .tag-item {
+            background-color: var(--tag-bg);
+            color: var(--primary-color);
+            padding: 5px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tag-item:hover {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+        }
+
+        /* 4. 下方資訊區 */
+        .info-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .info-container {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(44, 48, 46, 0.04);
+            border: 1px solid var(--border-light);
+        }
+
+        .info-card h2 {
+            font-size: 1.15rem;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        .notice-list {
+            list-style: none;
+        }
+
+        .notice-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.92rem;
+            color: var(--text-sub);
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .notice-list li:last-child {
+            border-bottom: none;
+        }
+
+        .notice-badge {
+            background-color: var(--tag-bg);
+            color: var(--primary-color);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 12px;
+            white-space: nowrap;
+        }
+
+        .site-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .site-link-btn {
+            display: block;
+            padding: 12px 16px;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: all 0.2s;
+        }
+
+        .site-link-btn:hover {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+        }
+
+        /* 極簡頁尾 */
+        .site-footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 28px 20px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-sub);
+            font-size: 0.82rem;
+        }
+
+        .site-footer p {
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導覽列 -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">租屋知識資料庫</a>
+        <div class="nav-links">
+            <a href="index.html" class="active">首頁</a>
+            <a href="law.html">租屋法律查詢</a>
+            <a href="price.html">租金行情查詢</a>
+            <a href="notice.html">租屋注意事項</a>
+            <a href="links.html">推薦租屋網站</a>
+        </div>
+    </nav>
+
+    <!-- 第一屏：資料庫搜尋與索引標籤 -->
+    <main class="hero-section">
+        <span class="hero-en-sub">RENTAL KNOWLEDGE BASE</span>
+        <h1 class="hero-title">租屋知識資料庫</h1>
+        <p class="hero-desc">查詢法規條文、契約陷阱與租屋補助，為你解決每一個租屋難題。</p>
+
+        <form class="search-box" id="searchForm">
+            <input type="text" id="searchInput" placeholder="搜尋租屋知識、押金、修繕、提前解約..." required>
+            <button type="submit" class="search-btn">搜尋</button>
+        </form>
+
+        <!-- 搜尋框下方索引標籤 -->
+        <div class="index-tags">
+            <span>熱門索引：</span>
+            <span class="tag-item" onclick="quickSearch('押金')">押金返還</span>
+            <span class="tag-item" onclick="quickSearch('提前解約')">提前解約</span>
+            <span class="tag-item" onclick="quickSearch('修繕')">修繕責任</span>
+            <span class="tag-item" onclick="quickSearch('租屋補助')">租屋補助</span>
+            <span class="tag-item" onclick="quickSearch('電費')">電費計價</span>
+        </div>
+    </main>
+
+    <!-- 下方資訊區 -->
+    <section class="info-container">
+        <div class="info-card">
+            <h2>最新公告</h2>
+            <ul class="notice-list">
+                <li>
+                    <span class="notice-badge">租金趨勢</span>
+                    <span>2026/03：近期租金普遍上漲，建議提早找房並多比較價格。</span>
+                </li>
+                <li>
+                    <span class="notice-badge">補助政策</span>
+                    <span>政府持續推動租屋補助政策，符合資格者記得申請。</span>
+                </li>
+                <li>
+                    <span class="notice-badge">契約審閱</span>
+                    <span>簽約前務必確認契約內容，避免不合理條款。</span>
+                </li>
+                <li>
+                    <span class="notice-badge">防詐提醒</span>
+                    <span>注意假房東詐騙，切勿先匯款或提供個資。</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <h2>推薦租屋網站</h2>
+            <div class="site-links">
+                <a href="https://www.591.com.tw/" target="_blank" class="site-link-btn">591房屋交易網</a>
+                <a href="https://www.rakuya.com.tw/" target="_blank" class="site-link-btn">樂屋網</a>
+                <a href="links.html" class="site-link-btn">查看更多租屋平台</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 極簡頁尾 -->
+    <footer class="site-footer">
+        <p>RentGuard 租屋知識資料庫 — 租屋法規與契約資訊整合平台</p>
+        <p>本網站提供之法規與行情資訊僅供參考，實際租賃爭議請洽各地消保官或法律扶助基金會。</p>
+    </footer>
+
+    <script>
+        function quickSearch(keyword) {
+            document.getElementById('searchInput').value = keyword;
+            executeSearch(keyword);
+        }
+
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const keyword = document.getElementById('searchInput').value.trim();
+            if (keyword) {
+                executeSearch(keyword);
+            }
+        });
+
+        function executeSearch(keyword) {
+            window.location.href = `law.html?q=${encodeURIComponent(keyword)}`;
+        }
+    </script>
+
+</body>
+</html>
