@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>租屋知識庫</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a class="logo" href="index.html">租屋知識庫</a>
+
+    <nav>
+      <a href="index.html" class="active">首頁</a>
+      <a href="before-rent.html">租屋前</a>
+      <a href="contract.html">簽訂契約</a>
+      <a href="during-rent.html">入住期間</a>
+      <a href="end-rent.html">退租與解約</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <p class="eyebrow">RENTAL KNOWLEDGE BASE</p>
+      <h1>租屋知識庫</h1>
+      <p class="hero-text">
+        從找房、簽約到退租，為你解決每一個租屋環節。
+      </p>
+
+      <form class="search-box" id="searchForm">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="搜尋租屋知識，例如：押金、租約..."
+          aria-label="搜尋租屋知識"
+        >
+        <button type="submit">搜尋</button>
+      </form>
+
+      <div class="search-hint">
+        <span>熱門搜尋：</span>
+        <button type="button" class="hot-tag" data-keyword="押金">押金</button>
+        <button type="button" class="hot-tag" data-keyword="租賃契約">租賃契約</button>
+        <button type="button" class="hot-tag" data-keyword="提前解約">提前解約</button>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EXPLORE</p>
+          <h2>租屋知識分類</h2>
+        </div>
+        <p>依照你的租屋階段，找到需要的資訊。</p>
+      </div>
+
+      <div class="category-grid">
+        <a class="category-card" href="before-rent.html">
+          <h3>租屋前</h3>
+          <p>找房注意事項、看房檢查、租金評估</p>
+          <span class="card-link">探索知識 →</span>
+        </a>
+
+        <a class="category-card" href="contract.html">
+          <h3>簽訂契約</h3>
+          <p>租賃契約、押金、權利與義務</p>
+          <span class="card-link">探索知識 →</span>
+        </a>
+
+        <a class="category-card" href="during-rent.html">
+          <h3>入住期間</h3>
+          <p>修繕責任、租金、電費與生活問題</p>
+          <span class="card-link">探索知識 →</span>
+        </a>
+
+        <a class="category-card" href="end-rent.html">
+          <h3>退租與解約</h3>
+          <p>提前解約、押金返還、點交事項</p>
+          <span class="card-link">探索知識 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section articles-section" id="articles">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">KNOWLEDGE</p>
+          <h2>租屋必讀文章</h2>
+        </div>
+        <button id="resetFilter" class="reset-button" hidden>
+          查看全部
+        </button>
+      </div>
+
+      <div class="article-grid" id="articleGrid">
+
+        <article class="article-card"
+          data-category="租屋前"
+          data-keywords="租屋前 看房 檢查 房屋">
+          <span class="tag">租屋前</span>
+          <h3>第一次租屋，看房時要注意什麼？</h3>
+          <p>從房屋設備、周邊環境到租屋條件，建立看房檢查清單。</p>
+          <a href="before-rent.html">了解更多 →</a>
+        </article>
+
+        <article class="article-card"
+          data-category="簽訂契約"
+          data-keywords="押金 租賃契約 兩個月 法律">
+          <span class="tag">簽訂契約</span>
+          <h3>租屋押金怎麼算？</h3>
+          <p>認識押金約定、返還條件與常見爭議。</p>
+          <a href="contract.html">了解更多 →</a>
+        </article>
+
+        <article class="article-card"
+          data-category="入住期間"
+          data-keywords="修繕 房東 房客 漏水 設備">
+          <span class="tag">入住期間</span>
+          <h3>房屋設備壞掉，應該由誰修理？</h3>
+          <p>了解修繕責任如何判斷，以及如何保留溝通紀錄。</p>
+          <a href="during-rent.html">了解更多 →</a>
+        </article>
+
+        <article class="article-card"
+          data-category="退租"
+          data-keywords="提前解約 違約金 退租 租約">
+          <span class="tag">退租與解約</span>
+          <h3>想提前退租，需要注意什麼？</h3>
+          <p>先確認契約約定、終止租約條件及相關通知方式。</p>
+          <a href="end-rent.html">了解更多 →</a>
+        </article>
+
+      </div>
+
+      <p id="emptyMessage" class="empty-message" hidden>
+        找不到相關文章，試試其他關鍵字。
+      </p>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <p class="eyebrow">NEED HELP?</p>
+      <h2>找不到你想要的答案？</h2>
+      <p>可以從常見問題開始，逐步了解租屋相關規定。</p>
+      <a class="faq-button" href="#categories">瀏覽知識分類</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>租屋知識庫 Rental Knowledge Base</p>
+    <p>本網站提供一般租屋知識，實際法律適用情形仍應依個案判斷。</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
