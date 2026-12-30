@@ -1,0 +1,29 @@
+# ========================================
+# 租屋法律智慧輔助系統 - 相依套件清單
+# ========================================
+
+# --- Web Framework ---
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+
+# --- LangChain 核心 ---
+langchain==0.2.6
+langchain-core==0.2.10
+langchain-community==0.2.6
+langchain-openai==0.1.13
+
+# --- 向量資料庫 ---
+chromadb==0.5.3          # 主要使用 Chroma（本地持久化）
+faiss-cpu==1.13.2
+
+# --- Embedding 模型 ---
+openai==1.35.3           # OpenAI Embedding (text-embedding-3-small)
+sentence-transformers==3.0.1  # HuggingFace 本地 Embedding（無需 API Key）
+
+# --- 文件處理 ---
+python-dotenv==1.0.1     # 讀取 .env 環境變數
+tiktoken==0.7.0          # Token 計算（OpenAI 分詞器）
+
+# --- 開發輔助 ---
+pydantic==2.7.4          # 資料驗證（FastAPI 內建使用）
+httpx==0.27.0            # 非同步 HTTP 客戶端
